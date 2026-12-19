@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agende uma sessão — Pedro Correa</title>
+<meta name="claude:search" content="Página de agendamento de uma só tela com três botões grandes: marcar uma conversa inicial, reagendar um horário e fazer um agendamento recorrente, todos levando ao Cal.com. Visual escuro e minimalista com destaque verde, foto grande no topo, uma seção "Público atendido" com quatro faixas etárias e tipografia Bricolage Grotesque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #38373a;
+    --card: #2c2b2e;
+    --line: #504f54;
+    --text: #F2F5F3;
+    --muted: #CFCFD3;
+    --accent: #0A6B5C;
+    --amber: #F2A33A;
+    --mint: #6FD3BC;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Figtree', system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 48px 20px;
+  }
+  main { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 32px; }
+  header { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  header .intro { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .hero { position: relative; width: 100%; aspect-ratio: 5 / 4; overflow: hidden; background: transparent; }
+  .hero img { -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 72%, transparent); mask-composite: intersect; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+  .hero .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 56px 4px 6px; text-align: center; align-items: center; background: linear-gradient(to top, rgba(56,55,58,.96) 55%, rgba(56,55,58,0)); display: flex; flex-direction: column; gap: 2px; }
+  .hero .cap strong { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; letter-spacing: -0.01em; }
+  .hero .cap span { font-size: 14px; line-height: 1.45; color: var(--muted); max-width: 400px; }
+  h1 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 400px; }
+
+  .buttons { display: flex; flex-direction: column; gap: 16px; }
+  a.btn {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    text-decoration: none; color: inherit; border-radius: 20px; padding: 22px 24px; min-height: 84px;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  a.btn:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(0,0,0,.55); }
+  a.btn:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+  a.btn .txt { display: flex; flex-direction: column; gap: 4px; }
+  a.btn .label { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  a.btn .title { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.15; }
+  a.btn .desc { font-size: 15px; line-height: 1.45; }
+  a.btn svg { flex: none; }
+
+  a.primary { background: var(--accent); color: #fff; padding: 28px 26px; min-height: 130px; }
+  a.primary .label { color: #CFEDE3; }
+  a.primary .title { font-size: 32px; }
+  a.primary .desc { color: #E4F5EF; }
+  a.primary .desc .dest { font-weight: 700; font-size: 1.12em; color: #fff; }
+
+  a.soft { background: var(--card); border: 1.5px solid var(--line); }
+  a.soft:hover { border-color: #9a999e; }
+  a.soft .desc { color: var(--muted); }
+  a.soft.amber .label { color: var(--mint); }
+  a.soft.mint .label { color: var(--mint); }
+
+  .publico { display: flex; flex-direction: column; gap: 16px; }
+  .publico h2 { margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.01em; text-align: center; }
+  .publico .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .publico .tile { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1.5px solid var(--line); border-radius: 18px; padding: 16px 14px; min-height: 72px; }
+  .publico .ico { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(111,211,188,.14); color: var(--mint); }
+  .publico .tile:nth-child(2) .ico { background: rgba(111,211,188,.14); color: var(--mint); }
+  .publico .tile:nth-child(3) .ico { background: rgba(214,241,232,.14); color: #D6F1E8; }
+  .publico .tile:nth-child(4) .ico { background: rgba(214,241,232,.14); color: #D6F1E8; }
+  .publico .name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 18px; line-height: 1.15; }
+
+  footer { text-align: center; font-size: 13px; color: #A9A9AD; }
+
+  @media (prefers-reduced-motion: reduce) { a.btn { transition: none; } a.btn:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="hero">
+      <img src="foto.jpg" alt="Retrato de Pedro Henrique Corrêa, de camisa clara e braços cruzados">
+      <div class="cap"><strong>Pedro Henrique Corrêa</strong><span>Psicanalista, psicólogo (PUC-Rio), Me. e Dr. em Saúde Coletiva (UERJ), M.do em Teoria Psicanalítica (UFRJ)</span></div>
+    </div>
+    <div class="intro">
+      <h1>Agende uma sessão</h1>
+      <p>Escolha o tipo de agendamento, veja os horários livres e confirme em poucos cliques.</p>
+    </div>
+  </header>
+
+  <nav class="buttons" aria-label="Opções de agendamento">
+    <a class="btn primary" href="https://cal.com/pedro-henrique-correa-avdp11/entrevista">
+      <span class="txt">
+        <span class="label">Entrevista</span>
+        <span class="title">Conversa</span>
+        <span class="desc">Escolha um dia e horário livres para conversarmos sobre o <strong class="dest">início de um tratamento com psicanálise</strong>.</span>
+      </span>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="btn soft amber" href="https://cal.com/pedro-henrique-correa-avdp11/reagendamento">
+      <span class="txt">
+        <span class="label">Mudar data ou hora</span>
+        <span class="title">Reagendamento</span>
+        <span class="desc">Já tem um horário marcado e precisa trocar? Escolha um novo.</span>
+      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <a class="btn soft mint" href="https://cal.com/pedro-henrique-correa-avdp11/recorrente">
+      <span class="txt">
+        <span class="label">Agendar</span>
+        <span class="title">Agendamento recorrente</span>
+        <span class="desc">Reserve um horário que se repete, sem marcar de novo toda vez.</span>
+      </span>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </nav>
+
+  <section class="publico" aria-labelledby="publico-t">
+    <h2 id="publico-t">Público atendido</h2>
+    <div class="grid">
+      <div class="tile"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="2.6"/><path d="M8 21v-3.5a4 4 0 0 1 8 0V21"/><path d="M12 4.2V6"/></svg></span><span class="name">Bebês e crianças</span></div>
+      <div class="tile"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7.5" r="3"/><path d="M7.5 21v-5.5a4.5 4.5 0 0 1 9 0V21"/><path d="M8.6 7.5a3.4 3.4 0 0 1 6.8 0"/></svg></span><span class="name">Adolescentes</span></div>
+      <div class="tile"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="6.5" r="3.4"/><path d="M6 21v-6.5a6 6 0 0 1 12 0V21"/></svg></span><span class="name">Adultos</span></div>
+      <div class="tile"><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="6.5" r="3.2"/><path d="M4.5 21v-6.3a6 6 0 0 1 12 0V21"/><path d="M20 21v-7.5a1.6 1.6 0 0 0-3.2 0"/></svg></span><span class="name">Terceira idade</span></div>
+    </div>
+  </section>
+
+  <footer>Os links abrem a página de agendamento no Cal.com.</footer>
+</main>
+</body>
+</html>
